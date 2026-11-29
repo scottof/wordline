@@ -8,3 +8,4 @@ server/data/
 .DS_Store
 *.mov
 *.mp4
+!docs/wordline-demo.mp4

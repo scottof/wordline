@@ -1,3 +1,5 @@
+<img src="docs/wordline-logo.png" alt="Wordline logo" width="120">
+
 # Wordline
 
 **Word cues for people with aphasia, on Even Realities G2 glasses.**
@@ -9,6 +11,8 @@ likely needs next (`pre...  rec...  ib...`), so they still retrieve the word the
 A speech therapist or family member prepares the context in Telegram beforehand and gets a recap afterwards.
 
 Built for the Even Realities "Heads Up" hackathon.
+
+**Demo video (1:23):** [docs/wordline-demo.mp4](docs/wordline-demo.mp4)
 **Tracks:** 04 AI Assistants & Work (main, OpenRouter + Claude), 01 Messaging & News (Telegram bot).
 
 > Communication aid, not a medical device. No diagnosis, no therapy claims. No audio is stored.
