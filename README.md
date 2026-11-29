@@ -74,6 +74,13 @@ Then:
 
 Check the OpenRouter integration on its own: `cd server && npm run check:openrouter`.
 
+### Scripted demo
+
+`./scripts/demo.sh` plays the simulator part of the demo while you screen-record and narrate: the clerk's
+lines (spoken out loud, or typed in with `--inject`), reveal, "said it", help, and ending with the
+Telegram recap. It needs `DEMO_INJECT=1` in `server/.env` and the simulator started with `npm run simulate`
+(which opens the automation port 9898). Send the `/card` in Telegram yourself first.
+
 ### Options
 
 | Where | What |

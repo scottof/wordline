@@ -42,8 +42,11 @@ app.use((req, res, next) => {
   next()
 })
 
+// Demo-only routes (/debug/*) are off unless DEMO_INJECT=1: anyone who can reach the server could use them.
+const demoInject = process.env.DEMO_INJECT === '1'
+
 app.get('/health', (_req, res) => {
-  res.json({ ok: true })
+  res.json({ ok: true, demoInject })
 })
 
 const pairNewBody = z.object({ userId: z.string().uuid().optional() })
@@ -163,10 +166,9 @@ app.post('/session/end', express.json(), async (req, res, next) => {
 })
 
 // Demo safety net: lines typed here are delivered to the glasses as if they were transcribed.
-// Off unless DEMO_INJECT=1, since anyone who can reach the server could push fake lines.
-const demoInject = process.env.DEMO_INJECT === '1'
 const MAX_INJECTED = 20
 let injectedLines: string[] = []
+let endRequested = false
 const debugBody = z.object({ text: z.string().min(1).max(500) })
 
 app.post('/debug/transcript', express.json(), (req, res) => {
@@ -175,10 +177,18 @@ app.post('/debug/transcript', express.json(), (req, res) => {
   res.json({ ok: true, queued: injectedLines.length })
 })
 
+// Lets scripts/demo.sh end the conversation the way the phone-page button does.
+app.post('/debug/end', (_req, res) => {
+  if (!demoInject) throw new AppError('Not found', 404)
+  endRequested = true
+  res.json({ ok: true })
+})
+
 app.get('/debug/transcript', (_req, res) => {
   // Glasses poll this; when disabled answer empty instead of 404 to keep their console quiet.
-  res.json({ lines: injectedLines })
+  res.json({ lines: injectedLines, end: endRequested })
   injectedLines = []
+  endRequested = false
 })
 
 // Audio is transcribed and dropped: nothing here keeps the WAV after the response.

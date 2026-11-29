@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "pack": "npm run build && evenhub pack app.json dist",
-    "simulate": "evenhub-simulator http://localhost:5173",
+    "simulate": "evenhub-simulator --automation-port 9898 http://localhost:5173",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

@@ -67,6 +67,10 @@ describe('sanitizeSummary', () => {
     expect(sanitizeSummary('Go to pay-here.com today')).toBe('Go to [link removed] today')
   })
 
+  it('strips markdown and a leading label the model sometimes adds', () => {
+    expect(sanitizeSummary('**Conversation recap:** Asked for _ibuprofen_.')).toBe('Asked for ibuprofen.')
+  })
+
   it('keeps normal summaries, including doses', () => {
     expect(sanitizeSummary('Asked for ibuprofen 400 mg, paid by card.')).toBe('Asked for ibuprofen 400 mg, paid by card.')
   })

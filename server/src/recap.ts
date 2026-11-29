@@ -51,6 +51,8 @@ export function formatRecap(session: Session, endedAt: number, summary: string |
 /** Telegram auto-links URLs and phone numbers; the summary is steerable by whoever speaks, so drop them. */
 export function sanitizeSummary(text: string): string {
   return text
+    .replace(/[*_`#>]+/g, '') // plain-text message: markdown would show as literal symbols
+    .replace(/^\s*(?:conversation\s+)?(?:recap|summary)\s*:\s*/i, '')
     .replace(/\b(?:https?:\/\/|www\.)\S+/gi, '[link removed]')
     .replace(/\b[\w.-]+\.(?:com|net|org|io|ru|xyz|info|link|me|co)\b\S*/gi, '[link removed]')
     .replace(/\+?\d[\d\s().-]{6,}\d/g, '[number removed]')

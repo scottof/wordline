@@ -319,8 +319,9 @@ async function refreshCard() {
 
 async function pollInjected() {
   try {
-    const { lines } = await injectedLines()
+    const { lines, end } = await injectedLines()
     lines.forEach(onHeard)
+    if (end) void endConversation()
   } catch {
     // backend briefly down: next poll retries
   }

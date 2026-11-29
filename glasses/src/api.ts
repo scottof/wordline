@@ -60,7 +60,7 @@ export function postEvent(sessionId: string, word: string, action: 'reveal' | 's
 }
 
 export function injectedLines() {
-  return call<{ lines: string[] }>('/debug/transcript')
+  return call<{ lines: string[]; end?: boolean }>('/debug/transcript')
 }
 
 export function endSession(sessionId: string, transcriptTail: string) {
