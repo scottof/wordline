@@ -6,3 +6,5 @@ dist/
 !.env.example
 server/data/
 .DS_Store
+*.mov
+*.mp4
