@@ -1,0 +1,25 @@
+{
+  "package_id": "com.wordline.glasses",
+  "edition": "202601",
+  "name": "Wordline",
+  "version": "0.1.0",
+  "min_app_version": "2.0.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "g2-microphone",
+      "desc": "Capture audio from the glasses mic for live transcription."
+    },
+    {
+      "name": "network",
+      "desc": "Send audio chunks and events to the Wordline backend.",
+      "whitelist": [
+        "http://localhost:8787"
+      ]
+    }
+  ],
+  "supported_languages": [
+    "en"
+  ]
+}
